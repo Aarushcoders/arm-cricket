@@ -38,4 +38,6 @@ http.createServer((req, res) => {
     res.writeHead(e ? 500 : 200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(e ? 'index.html must be next to server.js' : html);
   });
-}).listen(3000, () => console.log('Game running: http://localhost:3000'));
+}).listen(process.env.PORT || 3000, '0.0.0.0', () => {
+  console.log('Arm Cricket server is running!');
+});
